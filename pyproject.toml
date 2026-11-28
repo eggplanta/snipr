@@ -1,0 +1,23 @@
+[project]
+name = "snipr"
+version = "0.1.0"
+description = "AI-powered clip maker for Shorts, Reels and TikTok"
+readme = "README.md"
+license = "AGPL-3.0-only"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "faster-whisper>=1.2",
+    "numpy>=2",
+    "typer>=0.16",
+    "yt-dlp[default]>=2026.11.23",
+]
+
+[project.optional-dependencies]
+gpu = ["nvidia-cublas-cu12>=12.4,<13"]
+
+[project.scripts]
+snipr = "snipr.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"

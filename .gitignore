@@ -9,6 +9,26 @@ build/
 
 poetry.lock
 
-tests/
 thermo-plots/
 *.egg-info/
+
+# Secrets
+.env
+*.env
+client_secret*.json
+token*.json
+
+# App data
+data/
+*.db
+*.sqlite3
+
+# Media and captions
+*.mp4
+*.mkv
+*.webm
+*.m4a
+*.wav
+*.ass
+*.srt
+*.vtt
