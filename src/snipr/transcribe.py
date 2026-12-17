@@ -8,6 +8,8 @@ import ctranslate2
 import numpy as np
 from faster_whisper import WhisperModel
 
+from snipr.config import media_path
+
 SAMPLE_RATE = 16000
 DEFAULT_MODEL = "small"
 COMPUTE_TYPE = "int8"
@@ -50,17 +52,22 @@ def resolve_device(device: str) -> str:
     return "cuda" if cuda_usable() else "cpu"
 
 
+def load_model(model_name: str = DEFAULT_MODEL, device: str = "auto") -> WhisperModel:
+    return WhisperModel(model_name, device=resolve_device(device), compute_type=COMPUTE_TYPE)
+
+
 def transcribe(
     video_dir: Path,
     model_name: str = DEFAULT_MODEL,
     device: str = "auto",
     language: str | None = None,
+    model: WhisperModel | None = None,
 ) -> Path:
     device = resolve_device(device)
-    audio = load_audio(video_dir / "video.mp4")
+    audio = load_audio(media_path(video_dir))
 
     started = time.perf_counter()
-    model = WhisperModel(model_name, device=device, compute_type=COMPUTE_TYPE)
+    model = model or WhisperModel(model_name, device=device, compute_type=COMPUTE_TYPE)
     segments, info = model.transcribe(
         audio, language=language, word_timestamps=True, vad_filter=True
     )
